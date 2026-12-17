@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>收档前 · DuskTray</title>
+    <meta
+      name="description"
+      content="在同一小时、同一批顾客上重放两条补锅策略，找出剩餐和缺餐并存的原因。"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ea" />
+    <link rel="icon" href="pot.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="model.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container bar">
+        <div class="word">
+          <img alt="" src="pot.svg" width="43" height="43" />收档前 <span>DuskTray</span>
+        </div>
+        <nav aria-label="工具">
+          <button class="minimal" id="rules">计算口径</button>
+          <button class="primary" id="download">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M10 2v11M5 8l5 5 5-5M3 14v3h14v-3" /></svg
+            >导出 CSV
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <div class="intro">
+        <div>
+          <h1>最后一锅，几点下<span>？</span></h1>
+          <p>一小时，六段客流。用同一批需求比较两种补锅方式。</p>
+        </div>
+        <div class="scenario-panel">
+          <div class="kicker">
+            <span>晚餐场景 · 模拟数据</span><button id="paste" class="inline">粘贴客流</button>
+          </div>
+          <div id="presets" aria-label="模拟客流"></div>
+        </div>
+      </div>
+      <div class="lab">
+        <section class="controls" aria-labelledby="kitchen-title">
+          <div class="between">
+            <h2 id="kitchen-title">后厨设置</h2>
+            <button class="inline" id="reset">恢复默认</button>
+          </div>
+          <div class="trio">
+            <label>开场余量<input type="number" id="stock" min="0" max="80" step="1" required /></label>
+            <label
+              >制作时间<select id="lead">
+                <option value="1">10 分钟</option>
+                <option value="2">20 分钟</option>
+                <option value="3">30 分钟</option>
+              </select></label
+            >
+            <label
+              >单锅上限<input type="number" id="capacity" min="1" max="30" step="1" required
+            /></label>
+          </div>
+          <div class="between demand-title">
+            <h3>分段需求 <small>份 / 10 分钟</small></h3>
+            <b id="total"></b>
+          </div>
+          <div id="demand"></div>
+          <div id="a-policy" class="policy"></div>
+          <div id="b-policy" class="policy"></div>
+          <p id="warning" role="status"></p>
+          <p class="hint">每晚最多再做一锅。每段开始先出锅，再判断是否开锅，最后接待顾客。</p>
+          <a class="skip" href="#board">查看本次推演 ↓</a>
+        </section>
+        <section class="board" id="board" tabindex="-1" aria-labelledby="board-title">
+          <div class="between">
+            <h2 id="board-title">同场回放</h2>
+            <span class="hours">18:00 — 19:00</span>
+          </div>
+          <div class="scores" id="scores" aria-live="polite"></div>
+          <div class="chart-top">
+            <h3>段末剩余 <small>份</small></h3>
+            <div class="legend">
+              <span class="a">原方案</span><span class="b">试验方案</span><span class="lost">缺餐</span>
+            </div>
+          </div>
+          <div id="graph" aria-label="选择一个时段查看明细"></div>
+          <div id="inspector" aria-live="polite"></div>
+          <details id="ledger">
+            <summary>逐段核账</summary>
+            <div id="tables"></div>
+          </details>
+        </section>
+      </div>
+      <section class="stress" aria-labelledby="stress-title">
+        <div class="stress-header">
+          <div>
+            <h2 id="stress-title">换一批客人，还管用吗？</h2>
+            <p>四种情境逐一达标，才算满足这条要求。</p>
+          </div>
+          <label class="target"
+            >每种情境至少满足 <output for="target" id="target-out"></output> 需求
+            <input
+              type="range"
+              id="target"
+              min="70"
+              max="100"
+              step="1"
+              aria-label="最低需求满足率百分数"
+            />
+          </label>
+        </div>
+        <div class="stress-content">
+          <div id="stress-table"></div>
+          <div class="advice">
+            <div class="between">
+              <h3>试算一条规则</h3>
+              <span id="match"></span>
+            </div>
+            <div id="proposal" aria-live="polite"></div>
+            <button class="primary" id="apply">用作试验方案 ↑</button>
+          </div>
+        </div>
+        <details class="how">
+          <summary>四种情境怎么构造？怎样挑选规则？</summary>
+          <div id="scenario-details"></div>
+          <p>
+            枚举不补、在每个来得及的整十分钟开锅、余量不高于某个整数时开锅三类策略。补锅量从 1
+            枚举到单锅上限。余量触发线高于开场余量时等价于一开始就补，因此只查到开场余量。
+          </p>
+          <p>
+            先保四种情境的最低满足率，再尽量减少最坏情境的剩餐，其次减少合计剩餐。若全部不达标，则优先找最低满足率最高的策略，并明确标注。完整规则见仓库的产品笔记。
+          </p>
+        </details>
+      </section>
+      <footer>
+        <span>浏览器本地计算 · 不上传客流 · 刷新恢复示例</span
+        ><a href="https://github.com/Lihuad421/dusktray" target="_blank" rel="noopener noreferrer"
+          >源码与决策记录 ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="paste-dialog" aria-labelledby="paste-title">
+      <form id="paste-form">
+        <h2 id="paste-title">粘贴一行分段需求</h2>
+        <p>从 18:00 开始，每 10 分钟一格。使用 6 个 0–60 的整数，逗号、空格或制表符均可。</p>
+        <label
+          >六段需求<input id="demand-line" placeholder="8, 8, 7, 5, 4, 3" maxlength="120" required
+        /></label>
+        <p id="parse-error" role="alert"></p>
+        <div class="between">
+          <button type="button" class="minimal" id="close-paste">取消</button
+          ><button class="primary">放入推演</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rule-dialog" aria-labelledby="rule-title">
+      <form method="dialog">
+        <div class="between">
+          <h2 id="rule-title">计算口径</h2>
+          <button class="primary">关闭</button>
+        </div>
+        <h3>同一批客流，两本账</h3>
+        <p>
+          初始余量、顾客、单锅上限和制作时间相同，只有决策规则不同。输入的是想买的份数，缺货时的销售量不能直接代替需求。
+        </p>
+        <h3>每 10 分钟结一次账</h3>
+        <p>
+          先收到前面做好的锅，观察余量。符合规则且还能在 19:00
+          之前出锅时，最多开一次锅。再用现有餐食满足这一段的顾客，缺餐者离开，下一段不会回来补买。
+        </p>
+        <h3>剩餐和缺餐可以同时出现</h3>
+        <p>
+          段末余量 = 期初余量 + 当段出锅 − 售出。缺餐 = 需求 − 售出。满足率 = 全晚售出 ÷
+          全晚需求。无需求时不计算比率，该情境不限制达标。使用未取整的比例判断。
+        </p>
+        <h3>结果如何使用</h3>
+        <p>
+          策略只能看到当下余量。试算功能会用完整的假设客流比较策略，不能预测真实需求。模型没有考虑排队、第二道菜、保温和人工成本。数据只保留到刷新，导出的表含四种情境的逐段明细。
+        </p>
+      </form>
+    </dialog>
+  </body>
+</html>
