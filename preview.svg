@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="收档前，用同一批需求重放两个补锅方案。原方案剩下 9 份却缺 4 份，试验方案剩 1 份，缺 0 份。">
+<defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M0 32V0H32" fill="none" stroke="#e4fcea" opacity=".09"/>
+  </pattern>
+  <clipPath id="edge"><rect width="1280" height="420" rx="24"/></clipPath>
+</defs>
+<g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" clip-path="url(#edge)">
+  <rect width="1280" height="420" fill="#202c26"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <text x="58" y="78" fill="#ffbe53" font-size="25" font-weight="650" letter-spacing="3">DUSKTRAY　/　收档前</text>
+  <text x="56" y="178" fill="#fffef5" font-size="56" font-weight="800">剩下 9 份，</text>
+  <text x="56" y="253" fill="#fffef5" font-size="56" font-weight="800">怎么还缺了 4 份？</text>
+  <text x="60" y="343" fill="#b9d8c9" font-size="24">同一晚客流　×　两种补锅策略</text>
+  <g transform="translate(664 44)">
+    <rect width="549" height="330" rx="16" fill="#fffcef"/>
+    <text x="30" y="49" font-size="22" fill="#202c26" font-weight="700">18:00 — 19:00　/　需求 35 份</text>
+    <path d="M29 73h491M29 247h491" stroke="#9ca495" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="#d48211">
+      <rect x="49" y="106" width="26" height="115" rx="4"/><rect x="128" y="152" width="26" height="69" rx="4"/>
+      <rect x="207" y="192" width="26" height="29" rx="4"/><rect x="286" y="218" width="26" height="3" rx="1"/>
+      <rect x="365" y="218" width="26" height="3" rx="1"/><rect x="444" y="169" width="26" height="52" rx="4"/>
+    </g>
+    <g fill="#247657">
+      <rect x="79" y="106" width="26" height="115" rx="4"/><rect x="158" y="152" width="26" height="69" rx="4"/>
+      <rect x="237" y="192" width="26" height="29" rx="4"/><rect x="316" y="218" width="26" height="3" rx="1"/>
+      <rect x="395" y="198" width="26" height="23" rx="4"/><rect x="474" y="215" width="26" height="6" rx="3"/>
+    </g>
+    <text x="32" y="298" fill="#9b5300" font-size="23" font-weight="700">A　剩 9 · 缺 4</text>
+    <text x="291" y="298" fill="#1b6249" font-size="23" font-weight="700">B　剩 1 · 缺 0</text>
+    <path d="M381 198V134h-63" fill="none" stroke="#b44322" stroke-width="2.5"/>
+    <text x="206" y="141" fill="#a0381e" font-size="22" font-weight="650">18:40 缺餐</text>
+  </g>
+</g></svg>
